@@ -1327,7 +1327,7 @@
             <!-- Interactive Filter Tabs -->
             <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="project-filters">
                 <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-all">
-                    All Projects (4)
+                    All Projects (5)
                 </button>
                 <button data-filter="ai" class="filter-btn px-4 py-2 rounded-xl bg-cardBg text-slate-300 hover:text-white border border-slate-800 text-xs sm:text-sm font-medium transition-all">
                     AI Powered
@@ -1339,6 +1339,59 @@
 
             <!-- Projects Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+
+                <!-- Project: CARVA - Car Marketplace App (with demo video) -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row justify-between md:col-span-2" data-category="all">
+                    <div class="md:w-[320px] shrink-0 bg-gradient-to-br from-indigo-600/25 via-sky-700/15 to-slate-900 p-5 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/5 relative overflow-hidden">
+                        <i class="fa-solid fa-car absolute -bottom-6 -left-6 text-8xl text-white/5"></i>
+                        <div class="relative w-[215px] sm:w-[245px] rounded-[1.6rem] overflow-hidden border border-white/15 bg-black shadow-2xl">
+                            <video id="carva-demo" class="block w-full h-auto" controls playsinline preload="metadata"
+                                   poster="https://khaledelbaklawy.github.io/carva-demo-poster.jpg"
+                                   src="https://khaledelbaklawy.github.io/carva-demo.mp4">
+                                Your browser can't play this video. <a href="https://khaledelbaklawy.github.io/carva-demo.mp4" class="text-sky-400 underline">Download it here</a>.
+                            </video>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-between flex-1">
+                        <div class="p-6 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-mono border border-sky-500/30">
+                                    Mobility &amp; Marketplace
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-mono border border-emerald-500/30">
+                                    <i class="fa-solid fa-circle-play mr-1"></i>Demo Video
+                                </span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">CARVA &mdash; Car Marketplace App</h3>
+                            <p class="text-xs font-mono text-sky-400">Role: Flutter Developer</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                A complete car marketplace app: explore the catalogue, filter by brand, open any car's full specs, work out the monthly cost with the built-in finance calculator, and compare two cars side by side before deciding. The 89-second walkthrough in the player shows the whole flow, screen by screen.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-400 text-xs font-mono">Flutter</span>
+                                <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 text-xs font-mono">Dart</span>
+                                <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-mono">UI/UX</span>
+                                <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-mono">Finance Calculator</span>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-mono">Comparison</span>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 bg-darkBg/40 border-t border-slate-800/70 flex items-center justify-between">
+                            <button onclick="document.getElementById('carva-demo').play()" class="text-sm font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-play text-xs"></i>
+                                <span>Play Demo</span>
+                            </button>
+                            <a href="https://github.com/khaledelbaklawy/car_vault" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm flex items-center gap-1.5 transition-colors">
+                                <i class="fa-brands fa-github"></i>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                
                 
                 <!-- Project 1: Charity Surplus Food Management App -->
                 <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="all ai firebase">
