@@ -1,0 +1,22 @@
+name: cleanup
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup.yml'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove the stray nested workflow
+        run: |
+          set -e
+          git rm -rf .github/workflows/.github || true
+          git rm -f .github/workflows/cleanup.yml || true
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git config user.name "khaledelbaklawy"
+          git config user.email "khaledelbaklawy@gmail.com"
+          git commit -m "Remove stray nested workflow file [skip ci]"
+          git push
