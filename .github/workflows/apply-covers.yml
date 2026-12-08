@@ -1,0 +1,79 @@
+name: apply project cover images
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-covers.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build cover images and patch the page
+        run: |
+          python3 -m pip install --quiet pillow
+          curl -sSL -o /tmp/sw.png https://mohrageorge10.github.io/portfolio/assets/assets/soft_wear.png
+          curl -sSL -o /tmp/st.png https://mohrageorge10.github.io/portfolio/assets/assets/smart_scheduler.png
+          python3 - <<'PY'
+          from PIL import Image
+
+          def cover(src, dst):
+              im = Image.open(src).convert('RGB')
+              w, h = im.size
+              band = im.crop((0, 0, w, int(h * 0.52)))
+              band = band.resize((1400, int(1400 * band.size[1] / band.size[0])), Image.LANCZOS)
+              band.save(dst, quality=86, optimize=True, progressive=True)
+
+          cover('/tmp/sw.png', 'soft-wear-cover.jpg')
+          cover('/tmp/st.png', 'smart-timetable-cover.jpg')
+
+          lines = open('index.html', encoding='utf-8').read().split('\n')
+
+          def header(img, alt, badge, badgecls, title):
+              return [
+                  '                        <div class="relative h-64 overflow-hidden border-b border-white/5 bg-slate-900">',
+                  '                            <img src="%s" alt="%s" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top">' % (img, alt),
+                  '                            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent"></div>',
+                  '                            <div class="absolute inset-x-0 bottom-0 p-6 z-10">',
+                  '                                <span class="px-3 py-1 rounded-full %s text-xs font-mono border backdrop-blur-sm">' % badgecls,
+                  '                                    %s' % badge,
+                  '                                </span>',
+                  '                                <h3 class="text-xl sm:text-2xl font-bold text-white mt-3">%s</h3>' % title,
+                  '                            </div>',
+                  '                        </div>',
+                  '',
+              ]
+
+          jobs = [
+              ('from-purple-600/30 via-indigo-700/20', 'soft-wear-cover.jpg',
+               'Soft Wear app screens: AI outfit generator, weather card and wardrobe grid',
+               'Lifestyle &amp; Weather API', 'bg-purple-500/30 text-purple-100 border-purple-400/40', 'Soft Wear'),
+              ('from-indigo-600/30 via-cyan-700/20', 'smart-timetable-cover.jpg',
+               'Smart Time Table scheduling app screens: organization type picker, course and subject setup, generated timetable',
+               'AI Scheduling &amp; Optimization', 'bg-indigo-500/30 text-indigo-100 border-indigo-400/40', 'Smart Time Table'),
+          ]
+
+          for marker, img, alt, badge, bcls, title in jobs:
+              hits = [i for i, l in enumerate(lines) if 'class="h-44 bg-gradient-to-br ' + marker in l]
+              if len(hits) != 1:
+                  raise SystemExit('marker not unique: ' + marker)
+              s = hits[0]
+              e = [i for i in range(s + 1, len(lines)) if lines[i].strip() == '<div class="p-6 space-y-4">'][0]
+              lines[s:e] = header(img, alt, badge, bcls, title)
+
+          open('index.html', 'w', encoding='utf-8').write('\n'.join(lines))
+          print('patched index.html')
+          PY
+          ls -l soft-wear-cover.jpg smart-timetable-cover.jpg index.html
+      - name: Commit and push
+        run: |
+          git config user.name "khaledelbaklawy"
+          git config user.email "khaledelbaklawy@gmail.com"
+          git rm -q .github/workflows/apply-covers.yml
+          git add soft-wear-cover.jpg smart-timetable-cover.jpg index.html
+          git commit -m "Use project cover images on the Soft Wear and Smart Time Table cards [skip ci]"
+          git push
