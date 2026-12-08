@@ -761,9 +761,13 @@
 
                 <!-- Hire Me CTA (Desktop) & Mobile Menu Button -->
                 <div class="flex items-center gap-3">
-                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500 hover:text-white text-sm font-medium transition-all">
-                        <span>Let's Talk</span>
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <a href="#contact" aria-label="Available for opportunities" class="inline-flex items-center gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] sm:text-xs font-mono whitespace-nowrap hover:bg-emerald-500/20 transition-colors">
+                        <span class="relative flex w-2 h-2">
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-400"></span>
+                        </span>
+                        <span class="sm:hidden">Open to work</span>
+                        <span class="hidden sm:inline">Available for opportunities</span>
                     </a>
                     <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg bg-slate-800/70 text-slate-200 hover:text-sky-400 border border-slate-700/50">
                         <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
@@ -791,11 +795,7 @@
             
             <!-- Left Text Content -->
             <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs sm:text-sm font-mono">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>Available for Flutter Projects &amp; Roles</span>
-                </div>
-
+                <div class="space-y-3">
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
                     Hi, I'm <br class="hidden sm:inline">
                     <span class="text-gradient">Khaled Elbaklawy</span>
@@ -807,6 +807,7 @@
                     <span class="text-slate-500">|</span>
                     <span id="typing-text" class="text-indigo-400 font-mono text-base sm:text-xl">Firebase &amp; R</span>
                     <span class="animate-pulse text-sky-400">|</span>
+                </div>
                 </div>
 
                 <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
@@ -909,14 +910,43 @@
                         <h3 class="text-xl font-bold text-white">Khaled Mohamed Abdel Fattah Abdelkader</h3>
                     </div>
 
-                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-                        I am a passionate <strong class="text-sky-400">Junior Flutter Developer</strong> and Computer Science student at the Faculty of Computers and Information, Mansoura University. I specialize in crafting responsive, scalable, and user-friendly cross-platform mobile applications using <strong class="text-white">Flutter, Dart, Firebase, REST APIs, Cubit, and MVVM architecture</strong>.
-                    </p>
-
-                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-                        Through hands-on development roles (including working as a Flutter Developer since July 2026) and leadership positions as <strong class="text-indigo-400">Flutter Supervisor &amp; Instructor at CIS Team</strong>, I have built real-world mobile solutions that integrate AI, location services, and clean state management—achieving a <strong class="text-emerald-400">25% reduction in data retrieval latency</strong> across critical user flows.
-                    </p>
-
+                    <div class="space-y-4 pt-1">
+                        <div class="flex gap-4">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">01</div>
+                            <div class="min-w-0">
+                                <p class="text-white font-semibold text-sm sm:text-base">Where it started</p>
+                                <p class="text-slate-400 text-sm leading-relaxed mt-1">Computer Science student at the Faculty of Computers and Information, Mansoura University. Mobile apps are where I do my work.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">02</div>
+                            <div class="min-w-0">
+                                <p class="text-white font-semibold text-sm sm:text-base">Went professional</p>
+                                <p class="text-slate-400 text-sm leading-relaxed mt-1">Flutter Developer since July 2026, shipping features with Flutter, Dart, Firebase, REST APIs, Cubit and MVVM.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">03</div>
+                            <div class="min-w-0">
+                                <p class="text-white font-semibold text-sm sm:text-base">Stepped into teaching</p>
+                                <p class="text-slate-400 text-sm leading-relaxed mt-1">Flutter Supervisor and Instructor at CIS Team in 2026: reviewing other developers' code and running Flutter sessions.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">04</div>
+                            <div class="min-w-0">
+                                <p class="text-white font-semibold text-sm sm:text-base">Built five apps</p>
+                                <p class="text-slate-400 text-sm leading-relaxed mt-1">CARVA, Smart Time Table, Soft Wear, Smart Car Rental and Charity Surplus Food are all on this page. Smart Time Table was a 3-member team build.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">05</div>
+                            <div class="min-w-0">
+                                <p class="text-white font-semibold text-sm sm:text-base">Made them faster</p>
+                                <p class="text-slate-400 text-sm leading-relaxed mt-1">Cut data retrieval latency by 25% across critical user flows, and trained in UI/UX design in Figma so the screens ship designed, not just coded.</p>
+                            </div>
+                        </div>
+                    </div>
                     <!-- Key Metrics / Highlights -->
                     <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/80">
                         <div class="text-center p-3 rounded-xl bg-darkBg/60">
