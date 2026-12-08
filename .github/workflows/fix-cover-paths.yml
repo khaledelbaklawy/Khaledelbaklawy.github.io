@@ -1,0 +1,35 @@
+name: fix cover image paths
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-cover-paths.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make cover image URLs absolute
+        run: |
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          for n in ['soft-wear-cover.jpg', 'smart-timetable-cover.jpg']:
+              old = 'src="%s"' % n
+              new = 'src="https://khaledelbaklawy.github.io/%s"' % n
+              print(n, s.count(old))
+              s = s.replace(old, new)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "khaledelbaklawy"
+          git config user.email "khaledelbaklawy@gmail.com"
+          git rm -q .github/workflows/fix-cover-paths.yml
+          git add index.html
+          git commit -m "Use absolute URLs for the project cover images [skip ci]"
+          git push
