@@ -12,95 +12,19 @@ jobs:
       - name: Patch index.html
         run: |
           set -e
-          python3 - <<'PYEOF'
-          p = 'index.html'
-          h = open(p, encoding='utf-8').read()
-          orig = h
-
-          BADGE = '''                    <a href="#contact" aria-label="Available for opportunities" class="inline-flex items-center gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] sm:text-xs font-mono whitespace-nowrap hover:bg-emerald-500/20 transition-colors">
-                                  <span class="relative flex w-2 h-2">
-                                      <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
-                                      <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-400"></span>
-                                  </span>
-                                  <span class="sm:hidden">Open to work</span>
-                                  <span class="hidden sm:inline">Available for opportunities</span>
-                              </a>
-          '''
-
-          CTA = '                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500 hover:text-white text-sm font-medium transition-all">'
-          assert h.count(CTA) == 1, 'cta count %d' % h.count(CTA)
-          h = h.replace(CTA, BADGE + CTA, 1)
-
-          PILL = '''                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs sm:text-sm font-mono">
-                              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                              <span>Available for Flutter Projects &amp; Roles</span>
-                          </div>
-
-          '''
-          assert h.count(PILL) == 1, 'pill count %d' % h.count(PILL)
-          h = h.replace(PILL, '', 1)
-
-          H1 = '                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">'
-          assert h.count(H1) == 1, 'h1 count %d' % h.count(H1)
-          h = h.replace(H1, '                <div class="space-y-3">\n' + H1, 1)
-
-          PIPE = '''                    <span class="animate-pulse text-sky-400">|</span>
-                          </div>
-          '''
-          assert h.count(PIPE) == 1, 'pipe count %d' % h.count(PIPE)
-          h = h.replace(PIPE, PIPE + '                </div>\n', 1)
-
-          PARA = '                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base">'
-          assert h.count(PARA) == 2, 'para count %d' % h.count(PARA)
-
-          steps = [
-           ('01', 'Where it started', 'Computer Science student at the Faculty of Computers and Information, Mansoura University. Mobile apps are where I do my work.'),
-           ('02', 'Went professional', 'Flutter Developer since July 2026, shipping features with Flutter, Dart, Firebase, REST APIs, Cubit and MVVM.'),
-           ('03', 'Stepped into teaching', "Flutter Supervisor and Instructor at CIS Team in 2026: reviewing other developers' code and running Flutter sessions."),
-           ('04', 'Built five apps', 'CARVA, Smart Time Table, Soft Wear, Smart Car Rental and Charity Surplus Food are all on this page. Smart Time Table was a 3-member team build.'),
-           ('05', 'Made them faster', 'Cut data retrieval latency by 25% across critical user flows, and trained in UI/UX design in Figma so the screens ship designed, not just coded.'),
-          ]
-          rows = []
-          for num, title, body in steps:
-              rows.append('''                        <div class="flex gap-4">
-                                      <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">%s</div>
-                                      <div class="min-w-0">
-                                          <p class="text-white font-semibold text-sm sm:text-base">%s</p>
-                                          <p class="text-slate-400 text-sm leading-relaxed mt-1">%s</p>
-                                      </div>
-                                  </div>
-          ''' % (num, title, body))
-          STORY = '                    <div class="space-y-4 pt-1">\n' + ''.join(rows) + '                    </div>\n'
-
-          first = h.index(PARA)
-          second = h.index(PARA, first + 1)
-          end = h.index('</p>', second) + 4
-          assert h[end:end+2] == '\n\n', repr(h[end:end+4])
-          h = h[:first] + STORY + h[end+2:]
-
-          assert 'Available for Flutter Projects' not in h
-          assert h.count('id="avail-badge"') == 0
-          assert h.count('Available for opportunities') == 2
-          assert 'Where it started' in h and 'Built five apps' in h
-          assert h.count('I am a passionate') == 0
-          assert h.count('Through hands-on development roles') == 0
-
-          open(p, 'w', encoding='utf-8').write(h)
-          print('patched bytes %d -> %d' % (len(orig), len(h)))
-PYEOF
+          printf '%s' 'cCA9ICdpbmRleC5odG1sJwpoID0gb3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKb3JpZyA9IGgKCkJBREdFID0gJycnICAgICAgICAgICAgICAgICAgICA8YSBocmVmPSIjY29udGFjdCIgYXJpYS1sYWJlbD0iQXZhaWxhYmxlIGZvciBvcHBvcnR1bml0aWVzIiBjbGFzcz0iaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHB4LTIgc206cHgtMyBweS0xIHNtOnB5LTEuNSByb3VuZGVkLWZ1bGwgYmctZW1lcmFsZC01MDAvMTAgYm9yZGVyIGJvcmRlci1lbWVyYWxkLTUwMC8zMCB0ZXh0LWVtZXJhbGQtMzAwIHRleHQtWzEwcHhdIHNtOnRleHQteHMgZm9udC1tb25vIHdoaXRlc3BhY2Utbm93cmFwIGhvdmVyOmJnLWVtZXJhbGQtNTAwLzIwIHRyYW5zaXRpb24tY29sb3JzIj4KICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9InJlbGF0aXZlIGZsZXggdy0yIGgtMiI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0iYWJzb2x1dGUgaW5saW5lLWZsZXggaC1mdWxsIHctZnVsbCByb3VuZGVkLWZ1bGwgYmctZW1lcmFsZC00MDAgb3BhY2l0eS03NSBhbmltYXRlLXBpbmciPjwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJyZWxhdGl2ZSBpbmxpbmUtZmxleCB3LTIgaC0yIHJvdW5kZWQtZnVsbCBiZy1lbWVyYWxkLTQwMCI+PC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJzbTpoaWRkZW4iPk9wZW4gdG8gd29yazwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9ImhpZGRlbiBzbTppbmxpbmUiPkF2YWlsYWJsZSBmb3Igb3Bwb3J0dW5pdGllczwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICA8L2E+CicnJwoKQ1RBID0gJyAgICAgICAgICAgICAgICAgICAgPGEgaHJlZj0iI2NvbnRhY3QiIGNsYXNzPSJoaWRkZW4gc206aW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHB4LTQgcHktMiByb3VuZGVkLWxnIGJnLXNreS01MDAvMTAgYm9yZGVyIGJvcmRlci1za3ktNTAwLzMwIHRleHQtc2t5LTQwMCBob3ZlcjpiZy1za3ktNTAwIGhvdmVyOnRleHQtd2hpdGUgdGV4dC1zbSBmb250LW1lZGl1bSB0cmFuc2l0aW9uLWFsbCI+Jwphc3NlcnQgaC5jb3VudChDVEEpID09IDEsICdjdGEgY291bnQgJWQnICUgaC5jb3VudChDVEEpCmggPSBoLnJlcGxhY2UoQ1RBLCBCQURHRSArIENUQSwgMSkKClBJTEwgPSAnJycgICAgICAgICAgICAgICAgPGRpdiBjbGFzcz0iaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHB4LTMuNSBweS0xLjUgcm91bmRlZC1mdWxsIGJnLXNreS01MDAvMTAgYm9yZGVyIGJvcmRlci1za3ktNTAwLzIwIHRleHQtc2t5LTQwMCB0ZXh0LXhzIHNtOnRleHQtc20gZm9udC1tb25vIj4KICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0idy0yIGgtMiByb3VuZGVkLWZ1bGwgYmctZW1lcmFsZC00MDAgYW5pbWF0ZS1waW5nIj48L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgPHNwYW4+QXZhaWxhYmxlIGZvciBGbHV0dGVyIFByb2plY3RzICZhbXA7IFJvbGVzPC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CgonJycKYXNzZXJ0IGguY291bnQoUElMTCkgPT0gMSwgJ3BpbGwgY291bnQgJWQnICUgaC5jb3VudChQSUxMKQpoID0gaC5yZXBsYWNlKFBJTEwsICcnLCAxKQoKSDEgPSAnICAgICAgICAgICAgICAgIDxoMSBjbGFzcz0idGV4dC00eGwgc206dGV4dC01eGwgbGc6dGV4dC02eGwgZm9udC1leHRyYWJvbGQgdHJhY2tpbmctdGlnaHQgdGV4dC13aGl0ZSBsZWFkaW5nLXRpZ2h0Ij4nCmFzc2VydCBoLmNvdW50KEgxKSA9PSAxLCAnaDEgY291bnQgJWQnICUgaC5jb3VudChIMSkKaCA9IGgucmVwbGFjZShIMSwgJyAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJzcGFjZS15LTMiPlxuJyArIEgxLCAxKQoKUElQRSA9ICcnJyAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9ImFuaW1hdGUtcHVsc2UgdGV4dC1za3ktNDAwIj58PC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CicnJwphc3NlcnQgaC5jb3VudChQSVBFKSA9PSAxLCAncGlwZSBjb3VudCAlZCcgJSBoLmNvdW50KFBJUEUpCmggPSBoLnJlcGxhY2UoUElQRSwgUElQRSArICcgICAgICAgICAgICAgICAgPC9kaXY+XG4nLCAxKQoKUEFSQSA9ICcgICAgICAgICAgICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LXNsYXRlLTMwMCBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1zbSBzbTp0ZXh0LWJhc2UiPicKYXNzZXJ0IGguY291bnQoUEFSQSkgPT0gMiwgJ3BhcmEgY291bnQgJWQnICUgaC5jb3VudChQQVJBKQoKc3RlcHMgPSBbCiAoJzAxJywgJ1doZXJlIGl0IHN0YXJ0ZWQnLCAnQ29tcHV0ZXIgU2NpZW5jZSBzdHVkZW50IGF0IHRoZSBGYWN1bHR5IG9mIENvbXB1dGVycyBhbmQgSW5mb3JtYXRpb24sIE1hbnNvdXJhIFVuaXZlcnNpdHkuIE1vYmlsZSBhcHBzIGFyZSB3aGVyZSBJIGRvIG15IHdvcmsuJyksCiAoJzAyJywgJ1dlbnQgcHJvZmVzc2lvbmFsJywgJ0ZsdXR0ZXIgRGV2ZWxvcGVyIHNpbmNlIEp1bHkgMjAyNiwgc2hpcHBpbmcgZmVhdHVyZXMgd2l0aCBGbHV0dGVyLCBEYXJ0LCBGaXJlYmFzZSwgUkVTVCBBUElzLCBDdWJpdCBhbmQgTVZWTS4nKSwKICgnMDMnLCAnU3RlcHBlZCBpbnRvIHRlYWNoaW5nJywgIkZsdXR0ZXIgU3VwZXJ2aXNvciBhbmQgSW5zdHJ1Y3RvciBhdCBDSVMgVGVhbSBpbiAyMDI2OiByZXZpZXdpbmcgb3RoZXIgZGV2ZWxvcGVycycgY29kZSBhbmQgcnVubmluZyBGbHV0dGVyIHNlc3Npb25zLiIpLAogKCcwNCcsICdCdWlsdCBmaXZlIGFwcHMnLCAnQ0FSVkEsIFNtYXJ0IFRpbWUgVGFibGUsIFNvZnQgV2VhciwgU21hcnQgQ2FyIFJlbnRhbCBhbmQgQ2hhcml0eSBTdXJwbHVzIEZvb2QgYXJlIGFsbCBvbiB0aGlzIHBhZ2UuIFNtYXJ0IFRpbWUgVGFibGUgd2FzIGEgMy1tZW1iZXIgdGVhbSBidWlsZC4nKSwKICgnMDUnLCAnTWFkZSB0aGVtIGZhc3RlcicsICdDdXQgZGF0YSByZXRyaWV2YWwgbGF0ZW5jeSBieSAyNSUgYWNyb3NzIGNyaXRpY2FsIHVzZXIgZmxvd3MsIGFuZCB0cmFpbmVkIGluIFVJL1VYIGRlc2lnbiBpbiBGaWdtYSBzbyB0aGUgc2NyZWVucyBzaGlwIGRlc2lnbmVkLCBub3QganVzdCBjb2RlZC4nKSwKXQpyb3dzID0gW10KZm9yIG51bSwgdGl0bGUsIGJvZHkgaW4gc3RlcHM6CiAgICByb3dzLmFwcGVuZCgnJycgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJmbGV4IGdhcC00Ij4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9InctOSBoLTkgc2hyaW5rLTAgcm91bmRlZC14bCBiZy1za3ktNTAwLzE1IGJvcmRlciBib3JkZXItc2t5LTUwMC8zMCB0ZXh0LXNreS00MDAgZm9udC1tb25vIHRleHQteHMgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIiPiVzPC9kaXY+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJtaW4tdy0wIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzcz0idGV4dC13aGl0ZSBmb250LXNlbWlib2xkIHRleHQtc20gc206dGV4dC1iYXNlIj4lczwvcD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1zbGF0ZS00MDAgdGV4dC1zbSBsZWFkaW5nLXJlbGF4ZWQgbXQtMSI+JXM8L3A+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+CicnJyAlIChudW0sIHRpdGxlLCBib2R5KSkKU1RPUlkgPSAnICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJzcGFjZS15LTQgcHQtMSI+XG4nICsgJycuam9pbihyb3dzKSArICcgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuJwoKZmlyc3QgPSBoLmluZGV4KFBBUkEpCnNlY29uZCA9IGguaW5kZXgoUEFSQSwgZmlyc3QgKyAxKQplbmQgPSBoLmluZGV4KCc8L3A+Jywgc2Vjb25kKSArIDQKYXNzZXJ0IGhbZW5kOmVuZCsyXSA9PSAnXG5cbicsIHJlcHIoaFtlbmQ6ZW5kKzRdKQpoID0gaFs6Zmlyc3RdICsgU1RPUlkgKyBoW2VuZCsyOl0KCmFzc2VydCAnQXZhaWxhYmxlIGZvciBGbHV0dGVyIFByb2plY3RzJyBub3QgaW4gaAphc3NlcnQgaC5jb3VudCgnaWQ9ImF2YWlsLWJhZGdlIicpID09IDAKYXNzZXJ0IGguY291bnQoJ0F2YWlsYWJsZSBmb3Igb3Bwb3J0dW5pdGllcycpID09IDIKYXNzZXJ0ICdXaGVyZSBpdCBzdGFydGVkJyBpbiBoIGFuZCAnQnVpbHQgZml2ZSBhcHBzJyBpbiBoCmFzc2VydCBoLmNvdW50KCdJIGFtIGEgcGFzc2lvbmF0ZScpID09IDAKYXNzZXJ0IGguY291bnQoJ1Rocm91Z2ggaGFuZHMtb24gZGV2ZWxvcG1lbnQgcm9sZXMnKSA9PSAwCgpMRVRTVEFMSyA9ICcnJyAgICAgICAgICAgICAgICAgICAgPGEgaHJlZj0iI2NvbnRhY3QiIGNsYXNzPSJoaWRkZW4gc206aW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHB4LTQgcHktMiByb3VuZGVkLWxnIGJnLXNreS01MDAvMTAgYm9yZGVyIGJvcmRlci1za3ktNTAwLzMwIHRleHQtc2t5LTQwMCBob3ZlcjpiZy1za3ktNTAwIGhvdmVyOnRleHQtd2hpdGUgdGV4dC1zbSBmb250LW1lZGl1bSB0cmFuc2l0aW9uLWFsbCI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuPkxldCdzIFRhbGs8L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICAgIDxpIGNsYXNzPSJmYS1zb2xpZCBmYS1wYXBlci1wbGFuZSB0ZXh0LXhzIj48L2k+CiAgICAgICAgICAgICAgICAgICAgPC9hPgonJycKYXNzZXJ0IGguY291bnQoTEVUU1RBTEspID09IDEsICdsZXRzdGFsayBjb3VudCAlZCcgJSBoLmNvdW50KExFVFNUQUxLKQpoID0gaC5yZXBsYWNlKExFVFNUQUxLLCAnJywgMSkKCmFzc2VydCAiTGV0J3MgVGFsayIgbm90IGluIGgKYXNzZXJ0IGguY291bnQoJ2FyaWEtbGFiZWw9IkF2YWlsYWJsZSBmb3Igb3Bwb3J0dW5pdGllcyInKSA9PSAxCmFzc2VydCBoLmNvdW50KCdpZD0ibW9iaWxlLW1lbnUtYnRuIicpID09IDEKYXNzZXJ0ICdBdmFpbGFibGUgZm9yIEZsdXR0ZXIgUHJvamVjdHMnIG5vdCBpbiBoCgpvcGVuKHAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoaCkKcHJpbnQoJ3BhdGNoZWQgYnl0ZXMgJWQgLT4gJWQnICUgKGxlbihvcmlnKSwgbGVuKGgpKSkK' | base64 -d > /tmp/patch.py
+          python3 /tmp/patch.py
       - name: Commit and push
         run: |
           set -e
           git config user.name "Khaled Elbaklawy"
           git config user.email "khaledelbaklawy@gmail.com"
           git add index.html
-          git diff --cached --quiet && { echo "no change"; exit 1; }
-          git commit -m "Header availability badge, tighter hero, numbered About story [skip ci]"
+          git commit -m "Header availability badge replaces Let's Talk, tighter hero, numbered About story [skip ci]"
           git push
       - name: Remove this workflow
         run: |
           set -e
-          git pull --rebase
           git rm .github/workflows/ship-badge-about.yml
           git commit -m "chore: remove one-off workflow [skip ci]"
           git push
