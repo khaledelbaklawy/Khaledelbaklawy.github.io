@@ -1,0 +1,106 @@
+name: ship-badge-about
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html
+        run: |
+          set -e
+          python3 - <<'PYEOF'
+          p = 'index.html'
+          h = open(p, encoding='utf-8').read()
+          orig = h
+
+          BADGE = '''                    <a href="#contact" aria-label="Available for opportunities" class="inline-flex items-center gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] sm:text-xs font-mono whitespace-nowrap hover:bg-emerald-500/20 transition-colors">
+                                  <span class="relative flex w-2 h-2">
+                                      <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                                      <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-400"></span>
+                                  </span>
+                                  <span class="sm:hidden">Open to work</span>
+                                  <span class="hidden sm:inline">Available for opportunities</span>
+                              </a>
+          '''
+
+          CTA = '                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500 hover:text-white text-sm font-medium transition-all">'
+          assert h.count(CTA) == 1, 'cta count %d' % h.count(CTA)
+          h = h.replace(CTA, BADGE + CTA, 1)
+
+          PILL = '''                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs sm:text-sm font-mono">
+                              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                              <span>Available for Flutter Projects &amp; Roles</span>
+                          </div>
+
+          '''
+          assert h.count(PILL) == 1, 'pill count %d' % h.count(PILL)
+          h = h.replace(PILL, '', 1)
+
+          H1 = '                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">'
+          assert h.count(H1) == 1, 'h1 count %d' % h.count(H1)
+          h = h.replace(H1, '                <div class="space-y-3">\n' + H1, 1)
+
+          PIPE = '''                    <span class="animate-pulse text-sky-400">|</span>
+                          </div>
+          '''
+          assert h.count(PIPE) == 1, 'pipe count %d' % h.count(PIPE)
+          h = h.replace(PIPE, PIPE + '                </div>\n', 1)
+
+          PARA = '                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base">'
+          assert h.count(PARA) == 2, 'para count %d' % h.count(PARA)
+
+          steps = [
+           ('01', 'Where it started', 'Computer Science student at the Faculty of Computers and Information, Mansoura University. Mobile apps are where I do my work.'),
+           ('02', 'Went professional', 'Flutter Developer since July 2026, shipping features with Flutter, Dart, Firebase, REST APIs, Cubit and MVVM.'),
+           ('03', 'Stepped into teaching', "Flutter Supervisor and Instructor at CIS Team in 2026: reviewing other developers' code and running Flutter sessions."),
+           ('04', 'Built five apps', 'CARVA, Smart Time Table, Soft Wear, Smart Car Rental and Charity Surplus Food are all on this page. Smart Time Table was a 3-member team build.'),
+           ('05', 'Made them faster', 'Cut data retrieval latency by 25% across critical user flows, and trained in UI/UX design in Figma so the screens ship designed, not just coded.'),
+          ]
+          rows = []
+          for num, title, body in steps:
+              rows.append('''                        <div class="flex gap-4">
+                                      <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs flex items-center justify-center">%s</div>
+                                      <div class="min-w-0">
+                                          <p class="text-white font-semibold text-sm sm:text-base">%s</p>
+                                          <p class="text-slate-400 text-sm leading-relaxed mt-1">%s</p>
+                                      </div>
+                                  </div>
+          ''' % (num, title, body))
+          STORY = '                    <div class="space-y-4 pt-1">\n' + ''.join(rows) + '                    </div>\n'
+
+          first = h.index(PARA)
+          second = h.index(PARA, first + 1)
+          end = h.index('</p>', second) + 4
+          assert h[end:end+2] == '\n\n', repr(h[end:end+4])
+          h = h[:first] + STORY + h[end+2:]
+
+          assert 'Available for Flutter Projects' not in h
+          assert h.count('id="avail-badge"') == 0
+          assert h.count('Available for opportunities') == 2
+          assert 'Where it started' in h and 'Built five apps' in h
+          assert h.count('I am a passionate') == 0
+          assert h.count('Through hands-on development roles') == 0
+
+          open(p, 'w', encoding='utf-8').write(h)
+          print('patched bytes %d -> %d' % (len(orig), len(h)))
+PYEOF
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Khaled Elbaklawy"
+          git config user.email "khaledelbaklawy@gmail.com"
+          git add index.html
+          git diff --cached --quiet && { echo "no change"; exit 1; }
+          git commit -m "Header availability badge, tighter hero, numbered About story [skip ci]"
+          git push
+      - name: Remove this workflow
+        run: |
+          set -e
+          git pull --rebase
+          git rm .github/workflows/ship-badge-about.yml
+          git commit -m "chore: remove one-off workflow [skip ci]"
+          git push
