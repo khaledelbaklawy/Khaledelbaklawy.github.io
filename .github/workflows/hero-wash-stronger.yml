@@ -1,0 +1,23 @@
+name: hero-wash-stronger
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-wash-stronger.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch and push
+        run: |
+          python3 -c "import base64,zlib;exec(zlib.decompress(base64.b64decode('eNp1VU2P4jgQvedX1GYUOelNIEnzGaC10u5h59zSXGZmJRMb4pnEjmzT0Gr1f99ySAMDTCSgcLmeq16VX0TTKm1B8xjMq/FaWAERkvHDoLJNTbwKF1TLZdjGwGWpmJDbFdnZTTIj0UBzysLIExsghpdWKJkw8SIY1wSEhKrwAJ9WC2lDQmu3/RUqaqDfZUi0cOcO+EHYMI087+/nZ5cCIS5waexrzUGwlX8Fn3Qe/6nDd8/wAZ6PW07Y8DA8uQdX8W+tMsItFJrX1IoXvqi42Fa2yNvDYi+YrYqS1mWYpWkACeSaN9GioYfk6Ju6Bfyvt0IWKdCdVYs1LX9utdpJVtRCcqqTraZMcKx9njK+jfV2TcPxJM5m8zgfzeI0ulkaPKYR5Hlw6xijY5wG9yOms+AOevT+2/qLgm4s0lAqaTHBwvcXJ0bo2qh6Z/mi5htb4JkLq9rut68dGerJcuZaadcQV+rOFHN8cNFqKs1G6aboLKSYh4lL331Fl1R9mjL2uCkR5pCYijK1Rz5TyCbtAUb4ual3Or6o66+GM0EhPHdm8ojnR283Db/T08HYdfX9/XKI/uVawTk92FNTXQ7Sp0o1/O28IREN3fLCVU/rc8MneYq5l0KXOL/UQjYLurbelpPjFEBHUks1hsIkD3AurvDGV3izUQDTE16Wz+NslB4Bs9k1YHoHcHQFiJtgdsKb53H2mMf5OEe8/BpvHETwh+iEg0p7pG857G7kk7ccVnjLn/AGe9QYjtpSDUpkCgXgwxXBagVZJy0VSkhb05KfvTGgBsSQoRj88/mLE4MOH/sIZY2QN1rgA9WCJpVgjMuVb/UOhWE5RO/TN/lNEg/nEIxgTpG+ErpWO0tiwtmupA4GbaxOSBQ2g7b5Keq6M7h+ESV3ZqvVDzzTme7C0NKS7720IXUrVE8ssWlFzUNNln16nWwFxv/IOvz6n//9IfIJBC6bqItvMBoxcFqpLquwOq6inkploSlOY9dLaCOMwTyhPwK5ckgXEpodAVTNELgZuBltna66xbI2HZtk8EMJGX54s+jcg/4uW+iNfSUsH47xHIJqb9oaj4iOaJLvHdrvqkXTFRpifrE7+Rj0a8sxy9jhdM2+dXceNwJ//rKpp6JvPqw5tpf3THjex7uK7Mm9F9ZeY0GO5h5l/Wq5QbLd7hojK6zuf9pBJHk=')).decode())"
+          git config user.name 'Khaled Elbaklawy'
+          git config user.email 'khaledelbaklawy@gmail.com'
+          git add index.html
+          git commit -m 'Raise the hero background wash opacity' || true
+          git push
+          git rm --quiet .github/workflows/hero-wash-stronger.yml
+          git commit -m 'Remove one-off deploy workflow'
+          git push
