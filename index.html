@@ -1654,26 +1654,29 @@
 
                 <!-- Interactive Contact Form -->
                 <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8">
-                    <form id="contact-form" class="space-y-5">
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+                        <input type="hidden" name="access_key" value="31d6c408-1ea1-49f6-a61a-8417056f79cd">
+                        <input type="hidden" name="from_name" value="Khaled Elbaklawy Portfolio">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="name" class="block text-xs font-medium text-slate-300 mb-2">Your Name</label>
-                                <input type="text" id="name" required="" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors">
+                                <input type="text" id="name" name="name" required="" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors">
                             </div>
                             <div>
                                 <label for="email" class="block text-xs font-medium text-slate-300 mb-2">Your Email</label>
-                                <input type="email" id="email" required="" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors">
+                                <input type="email" id="email" name="email" required="" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors">
                             </div>
                         </div>
 
                         <div>
                             <label for="subject" class="block text-xs font-medium text-slate-300 mb-2">Subject</label>
-                            <input type="text" id="subject" required="" placeholder="Flutter Mobile App Project / Job Opportunity" class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors">
+                            <input type="text" id="subject" name="subject" required="" placeholder="Flutter Mobile App Project / Job Opportunity" class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors">
                         </div>
 
                         <div>
                             <label for="message" class="block text-xs font-medium text-slate-300 mb-2">Message</label>
-                            <textarea id="message" rows="4" required="" placeholder="Tell me about your project or opportunity..." class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors resize-none"></textarea>
+                            <textarea id="message" name="message" rows="4" required="" placeholder="Tell me about your project or opportunity..." class="w-full px-4 py-3 rounded-xl bg-darkBg/80 border border-slate-800 focus:border-sky-500 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors resize-none"></textarea>
                         </div>
 
                         <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2">
@@ -1684,7 +1687,11 @@
                         <!-- Confirmation Toast / Banner -->
                         <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2.5">
                             <i class="fa-solid fa-circle-check text-lg"></i>
-                            <span>Thank you! Your message has been prepared and sent to Khaled Elbaklawy.</span>
+                            <span>Thanks! Your message was sent to Khaled. He usually replies within a day.</span>
+                        </div>
+                        <div id="form-error" class="p-4 rounded-xl text-sm" style="display:none;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fda4af">
+                            <i class="fa-solid fa-triangle-exclamation text-lg" style="margin-right:.5rem"></i>
+                            <span>Your message was not sent. Please email <a href="mailto:khaledelbaklawy@gmail.com" style="text-decoration:underline">khaledelbaklawy@gmail.com</a> or call <a href="tel:+201016461767" style="text-decoration:underline">01016461767</a>.</span>
                         </div>
                     </form>
                 </div>
@@ -1939,15 +1946,38 @@
             }, 1500);
         }
 
-        // 8. Interactive Contact Form Handler
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
+        // 8. Contact form: posts to Web3Forms and emails the message to Khaled
+        document.getElementById('contact-form').addEventListener('submit', async function (e) {
             e.preventDefault();
-            const feedback = document.getElementById('form-feedback');
-            feedback.classList.remove('hidden');
-            this.reset();
-            setTimeout(() => {
-                feedback.classList.add('hidden');
-            }, 5000);
+            const form = this;
+            const btn = form.querySelector('button[type="submit"]');
+            const okBox = document.getElementById('form-feedback');
+            const errBox = document.getElementById('form-error');
+            const originalHTML = btn.innerHTML;
+            okBox.classList.add('hidden');
+            errBox.style.display = 'none';
+            btn.disabled = true;
+            btn.innerHTML = '<span>Sending...</span><i class="fa-solid fa-spinner fa-spin text-sm"></i>';
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(form)))
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    okBox.classList.remove('hidden');
+                    form.reset();
+                    okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    errBox.style.display = 'block';
+                }
+            } catch (err) {
+                errBox.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
         });
     </script>
 
