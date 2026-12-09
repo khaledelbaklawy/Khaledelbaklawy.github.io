@@ -1459,18 +1459,19 @@
 <!-- Project 1: Charity Surplus Food Management App -->
                 <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="all ai firebase">
                     <div>
-                        <!-- Decorative App Header Banner -->
-                        <div class="h-44 bg-gradient-to-br from-emerald-600/30 via-teal-600/20 to-slate-900 p-6 flex items-between justify-between relative overflow-hidden border-b border-white/5">
-                            <div class="z-10">
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono border border-emerald-500/30">
-                                    Social Impact &amp; AI
-                                </span>
+                        <!-- Cover image: UI design concept -->
+                        <div class="relative h-64 overflow-hidden border-b border-white/5 bg-slate-900">
+                            <img src="https://khaledelbaklawy.github.io/charity-cover.jpg" alt="Charity Surplus Food cover: UI design concept showing nine app screens for posting surplus food, AI matching and same-day pickup" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-center">
+                            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-6 z-10">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/30 text-emerald-100 text-xs font-mono border border-emerald-400/40 backdrop-blur-sm">
+                                        Social Impact &amp; AI
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-slate-900/60 text-slate-200 text-xs font-mono border border-white/10 backdrop-blur-sm">UI design concept</span>
+                                </div>
                                 <h3 class="text-xl sm:text-2xl font-bold text-white mt-3">Charity Surplus Food Management App</h3>
                             </div>
-                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0 z-10">
-                                <i class="fa-solid fa-hand-holding-heart text-2xl"></i>
-                            </div>
-                            <i class="fa-solid fa-utensils absolute -bottom-4 -right-4 text-8xl text-white/5"></i>
                         </div>
 
                         <div class="p-6 space-y-4">
@@ -1793,7 +1794,7 @@
 
     <!-- Project Details Modal (No alert() used!) -->
     <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-cardBg border border-slate-700 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl transform transition-all">
+        <div class="bg-cardBg border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl transform transition-all">
             <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -1806,6 +1807,11 @@
                 <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300 list-disc list-inside"></ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2" id="modal-tags"></div>
+            <div id="modal-gallery-wrap" class="mt-6 pt-4 border-t border-slate-800 hidden">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Design set</p>
+                <p class="text-[11px] text-slate-500 mt-1 mb-3">UI design concepts for the app, not screenshots of a shipped build.</p>
+                <div id="modal-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            </div>
         </div>
     </div>
 
@@ -1941,7 +1947,18 @@
                     "AI-assisted matching between nearby charities and available food types.",
                     "Clean, accessible mobile UI designed for quick donor submissions."
                 ],
-                tags: ["Flutter", "Dart", "Firebase", "AI", "API"]
+                tags: ["Flutter", "Dart", "Firebase", "AI", "API"],
+                images: [
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/01.webp", label: "01 · Sign in" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/02.webp", label: "02 · Restaurant home" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/03.webp", label: "03 · Post surplus food" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/04.webp", label: "04 · Nearby charities" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/05.webp", label: "05 · Pickup tracking" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/06.webp", label: "06 · Impact" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/07.webp", label: "07 · Charity requests" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/08.webp", label: "08 · Packing and distribution" },
+                    { src: "https://khaledelbaklawy.github.io/charity-screens/09.webp", label: "09 · Profile settings" }
+                ]
             },
             {
                 badge: "Mobility & Location",
@@ -1993,6 +2010,20 @@
 
             const tagsContainer = document.getElementById('modal-tags');
             tagsContainer.innerHTML = p.tags.map(tag => `<span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-400 text-xs font-mono">${tag}</span>`).join('');
+
+            const galleryWrap = document.getElementById('modal-gallery-wrap');
+            const galleryEl = document.getElementById('modal-gallery');
+            if (p.images && p.images.length) {
+                galleryEl.innerHTML = p.images.map(img => `
+                    <a href="${img.src}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-slate-800 bg-slate-900 hover:border-sky-500/50 transition-colors">
+                        <img src="${img.src}" alt="UI design concept: ${img.label}" loading="lazy" class="w-full h-auto block">
+                        <span class="block px-2 py-1.5 text-[11px] font-mono text-slate-400 group-hover:text-sky-400 transition-colors">${img.label}</span>
+                    </a>`).join('');
+                galleryWrap.classList.remove('hidden');
+            } else {
+                galleryEl.innerHTML = '';
+                galleryWrap.classList.add('hidden');
+            }
 
             const modal = document.getElementById('project-modal');
             modal.classList.remove('hidden');
