@@ -1510,8 +1510,14 @@
                 <div class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="all ai firebase">
                     <div>
                         <!-- Cover image -->
+                        <style id="caronline-cover-fit">
+                            #caronline-cover-box { container-type: inline-size; }
+                            @container (max-width: 587px) {
+                                #caronline-cover-box img { left: auto; right: 0; width: 170cqw; height: 100%; object-position: right center; }
+                            }
+                        </style>
                         <div id="caronline-cover-box" class="relative h-64 overflow-hidden border-b border-white/5 bg-slate-900">
-                            <img src="https://khaledelbaklawy.github.io/caronline-card-1400x609.jpg" alt="Veyron app cover: two phone screens showing the car list and a booking summary on a dark maroon background" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-right">
+                            <img src="https://khaledelbaklawy.github.io/caronline-cover.jpg" alt="Veyron app cover: browse, book and pay, with two phone screens showing the car list and a booking summary" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-right">
                             <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent"></div>
                             <div class="absolute inset-x-0 bottom-0 p-6 z-10">
                                 <div class="flex flex-wrap items-center gap-2">
