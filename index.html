@@ -764,6 +764,11 @@
     <meta name="twitter:image" content="https://khaledelbaklawy.github.io/og-image.jpg">
     <meta name="twitter:image:alt" content="Khaled Elbaklawy, Flutter Developer">
     <meta name="description" content="Cross-platform mobile apps in Flutter, built on clean architecture with Firebase and REST APIs.">
+    <style id="modal-overlay-fix">
+        body.modal-open #scroll-progress,
+        body.modal-open #section-dots,
+        body.modal-open #back-to-top{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+    </style>
 </head>
 <body class="bg-grid selection:bg-sky-500/30 selection:text-sky-200">
 
@@ -1793,7 +1798,7 @@
     </footer>
 
     <!-- Project Details Modal (No alert() used!) -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="project-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="bg-cardBg border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl transform transition-all">
             <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
@@ -2000,6 +2005,7 @@
 
         function openProjectModal(index) {
             const p = projectsData[index];
+            document.body.classList.add('modal-open');
             document.getElementById('modal-badge').textContent = p.badge;
             document.getElementById('modal-title').textContent = p.title;
             document.getElementById('modal-role').textContent = p.role;
@@ -2032,6 +2038,7 @@
 
         function closeProjectModal() {
             const modal = document.getElementById('project-modal');
+            document.body.classList.remove('modal-open');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
